@@ -969,6 +969,8 @@ struct SDKEntry {
                     E("Library", [
                         E("Frameworks"),
                         E("PrivateFrameworks"),
+                        // the UI-test runner Xcode copies into each UI-test target as <Target>-Runner.app
+                        E("Xcode/Agents/XCTRunner.app"),
                     ]),
                     E("usr/lib"),
                 ])
