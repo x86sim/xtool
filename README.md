@@ -71,3 +71,7 @@ Note: while we aim to uphold semver semantics on the CLI interface (breaking cha
 // target dependency:
 .product(name: "XKit", package: "xtool")
 ```
+
+## Contributors
+
+Everyone credited so far: [CONTRIBUTORS.md](CONTRIBUTORS.md).
