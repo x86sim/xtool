@@ -79,9 +79,9 @@ struct SDKBuilder {
     // bump this when the sdk builder logic changes
     static let sdkEpoch = 6
 
-    // tag from https://github.com/x86sim/darwin-tools-linux-llvm: xtool-org's 1.1.0
+    // tag from https://github.com/x86sim/darwin-tools-linux-llvm: xtool-org's 1.2.0
     // with lld chained fixups for arm64_32 (watchOS), as ld64 links them
-    static let darwinToolsVersion = "1.1.0-x86sim.2"
+    static let darwinToolsVersion = "1.2.0-x86sim.1"
     // tag from https://github.com/xtool-org/OpenAppleMacros
     static let oamVersion = "1.4.1"
 
@@ -376,14 +376,6 @@ struct SDKBuilder {
             destination: toolsetDir,
             displayName: "toolset",
             envOverride: "XTL_TOOLSET_TARBALL",
-        )
-
-        // swift-build assumes we have an Apple-flavored librarian for Apple platforms
-        // (https://github.com/swiftlang/swift-build/blob/b2433e74e/Sources/SWBCore/SpecImplementations/Tools/LinkerTools.swift#L1735)
-        // but allows us to override this assumption if we explicitly provide the name llvm-lib (look a few lines above in that file)
-        try FileManager.default.moveItem(
-            at: toolsetDir.appending(path: "bin/libtool"),
-            to: toolsetDir.appending(path: "bin/llvm-lib")
         )
 
         let ld64 = toolsetDir.appending(path: "bin/ld64.lld")
