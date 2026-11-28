@@ -490,6 +490,10 @@ struct SDKBuilder {
             shift
             remaining=$((remaining - 1))
             case "$argument" in
+                -rpath=*)
+                    # an ELF linker's form: SwiftPM adds '-rpath=$ORIGIN' for an OS it does not take
+                    # for Darwin (visionOS's xros). ld64.lld refuses it; a Mach-O image has no use for it
+                    ;;
                 -platform_version)
                     if [ "$remaining" -lt 3 ]; then set -- "$@" "$argument"; continue; fi
                     platform="$1" min_version="$2" sdk="$3"
